@@ -9,6 +9,7 @@ import { RecentUploadsSection } from './RecentUploadsSection';
 import { Gamepad2, BookOpen, Layers, Sparkles, Calendar, ArrowRight, ShieldCheck, Cpu, Code2, Network, FileText, CheckCircle2, Megaphone, Maximize2, Printer, ChevronRight, Bookmark } from 'lucide-react';
 import { GAMES_REGISTRY } from '../data/gamesData';
 import { LECTURE_NOTES } from '../data/lectureNotesData';
+import { getAssetUrl } from '../utils/assetUrl';
 
 interface HomeHeroViewProps {
   materials: Material[];
@@ -18,6 +19,7 @@ interface HomeHeroViewProps {
   onSelectWeek: (term: 1 | 2, period: 1 | 2, periodWeek: number) => void;
   onDeleteMaterial?: (id: string) => void;
   onSelectGame?: (gameId: string) => void;
+  onSelectNote?: (noteId: string) => void;
 }
 
 export const HomeHeroView: React.FC<HomeHeroViewProps> = ({
@@ -27,7 +29,8 @@ export const HomeHeroView: React.FC<HomeHeroViewProps> = ({
   onOpenAddModal,
   onSelectWeek,
   onDeleteMaterial,
-  onSelectGame
+  onSelectGame,
+  onSelectNote
 }) => {
   const [activeHomeGame, setActiveHomeGame] = useState<string>('donanim-avcisi');
 
@@ -90,7 +93,13 @@ export const HomeHeroView: React.FC<HomeHeroViewProps> = ({
 
           <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
             <button
-              onClick={() => onSelectTab('ders-notlari')}
+              onClick={() => {
+                if (onSelectNote) {
+                  onSelectNote(latestLectureNote.id);
+                } else {
+                  onSelectTab('ders-notlari');
+                }
+              }}
               className="px-4 py-2 bg-gradient-to-r from-[#EC4899] via-[#8B5CF6] to-[#3B82F6] hover:opacity-95 text-white font-extrabold text-xs sm:text-sm rounded-xl transition flex items-center gap-1.5 shadow-xs cursor-pointer"
             >
               <BookOpen className="w-4 h-4" />
@@ -142,24 +151,62 @@ export const HomeHeroView: React.FC<HomeHeroViewProps> = ({
                 ))}
               </ul>
             </div>
+          ) : latestLectureNote.previewPages && latestLectureNote.previewPages.length > 0 ? (
+            latestLectureNote.previewPages.slice(0, 2).map((pageSrc, pageIdx) => (
+              <div
+                key={pageIdx}
+                onClick={() => {
+                  if (onSelectNote) {
+                    onSelectNote(latestLectureNote.id);
+                  } else {
+                    onSelectTab('ders-notlari');
+                  }
+                }}
+                className="group cursor-pointer bg-pink-50/40 hover:bg-purple-50/70 border border-pink-100 hover:border-purple-300 rounded-2xl p-3 flex items-center gap-3 transition"
+              >
+                <div className="w-16 h-20 rounded-xl overflow-hidden border border-pink-200 bg-white shrink-0 shadow-2xs">
+                  <img
+                    src={getAssetUrl(pageSrc)}
+                    alt={`${latestLectureNote.title} Sayfa ${pageIdx + 1}`}
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="min-w-0 space-y-1">
+                  <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-100 text-rose-800 border border-rose-200">
+                    📄 Sayfa {pageIdx + 1} Önizleme
+                  </span>
+                  <div className="text-xs font-extrabold text-slate-800 truncate">
+                    {latestLectureNote.title}
+                  </div>
+                  <div className="text-[11px] font-bold text-purple-700 group-hover:text-pink-600 transition">
+                    İncelemek ve indirmek için tıklayın &rarr;
+                  </div>
+                </div>
+              </div>
+            ))
           ) : null}
         </div>
 
         {/* Tip / Öğretmen Notu & Yüklenen Materyal Bilgisi */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs">
-          <div className="text-slate-600 font-medium bg-amber-50/80 border border-amber-200/90 px-3.5 py-2 rounded-xl w-full sm:w-auto">
-            {latestLectureNote.tip}
+        {(latestLectureNote.tip || latestUploadedNote) && (
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 text-xs">
+            {latestLectureNote.tip && (
+              <div className="text-slate-600 font-medium bg-amber-50/80 border border-amber-200/90 px-3.5 py-2 rounded-xl w-full sm:w-auto">
+                {latestLectureNote.tip}
+              </div>
+            )}
+            {latestUploadedNote && (
+              <button
+                onClick={() => onOpenMaterial(latestUploadedNote)}
+                className="shrink-0 text-xs font-bold text-purple-700 hover:text-pink-600 flex items-center gap-1.5 cursor-pointer underline"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>Ek Belge: {latestUploadedNote.title}</span>
+              </button>
+            )}
           </div>
-          {latestUploadedNote && (
-            <button
-              onClick={() => onOpenMaterial(latestUploadedNote)}
-              className="shrink-0 text-xs font-bold text-purple-700 hover:text-pink-600 flex items-center gap-1.5 cursor-pointer underline"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Ek Belge: {latestUploadedNote.title}</span>
-            </button>
-          )}
-        </div>
+        )}
       </section>
 
       {/* 3. ALTINDA: EĞİTSEL OYUN BÖLÜMÜ (DİJİTAL KİMLİK KAŞİFİ & BİLİŞİM KAHRAMANI - TAM EKRAN VE OYNAMA ALANI) */}

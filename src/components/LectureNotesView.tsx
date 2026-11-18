@@ -35,10 +35,12 @@ export const LectureNotesView: React.FC<LectureNotesViewProps> = ({ onSelectTab,
     }
   };
 
-  // If a note was selected from the dropdown menu, smoothly scroll to it
+  // If a note was selected from the homepage or sidebar menu, smoothly scroll down to it
   React.useEffect(() => {
     if (selectedNoteId) {
-      setTimeout(() => {
+      setTermFilter('all');
+      setSearchTerm('');
+      const timer = setTimeout(() => {
         const el = document.getElementById(`lecture-note-${selectedNoteId}`);
         if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -47,7 +49,8 @@ export const LectureNotesView: React.FC<LectureNotesViewProps> = ({ onSelectTab,
             el.classList.remove('ring-4', 'ring-purple-400', 'ring-offset-2');
           }, 2500);
         }
-      }, 100);
+      }, 150);
+      return () => clearTimeout(timer);
     }
   }, [selectedNoteId]);
 

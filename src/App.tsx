@@ -72,7 +72,7 @@ export default function App() {
   const handleSelectNote = (noteId: string) => {
     setSelectedNoteId(noteId);
     setActiveTab('ders-notlari');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const handleAddMaterial = (newMat: Material) => {
@@ -158,6 +158,7 @@ export default function App() {
               onSelectWeek={handleSelectWeek}
               onDeleteMaterial={handleDeleteMaterial}
               onSelectGame={handleSelectGame}
+              onSelectNote={handleSelectNote}
             />
           )}
 
