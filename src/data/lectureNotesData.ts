@@ -414,5 +414,22 @@ export const LECTURE_NOTES: LectureNote[] = [
     pdfSrc: "./8_Hafta_Dosya_ve_Klasor_Yonetimi_Kapasite_Birimleri_Ders_Notu.pdf",
     downloadUrl: "./8_Hafta_Dosya_ve_Klasor_Yonetimi_Kapasite_Birimleri_Ders_Notu.pdf",
     downloadName: "Dosya_ve_Klasor_Yonetimi-Kapasite_Birimleri_Ders_Notu.pdf"
+  },
+  {
+    id: "not-9-hafta-gorsel-isleme",
+    unit: "Dijital Ürün Tasarım ve Geliştirme",
+    title: "9. Hafta: Görsel İşleme Ders Notu",
+    subtitle: "5. Sınıf Bilişim Teknolojileri ve Yazılım • Orijinal PDF Ders Notu",
+    summary: "9. Hafta Görsel İşleme ders notu öğretmenimiz tarafından PDF belgesi olarak hazırlanmıştır. Aşağıdaki düğmeleri kullanarak ders notunu doğrudan tam sayfa açabilir veya PDF olarak indirebilirsiniz.",
+    icon: "🎨",
+    term: "1. Dönem",
+    recommendedWeek: "9. Hafta",
+    previewPages: [
+      "./9_hafta_gorsel_isleme_sayfa-1.jpg",
+      "./9_hafta_gorsel_isleme_sayfa-2.jpg"
+    ],
+    pdfSrc: "./9_Hafta_Gorsel_Isleme_Ders_Notu.pdf",
+    downloadUrl: "./9_Hafta_Gorsel_Isleme_Ders_Notu.pdf",
+    downloadName: "GORSEL_ISLEME_DERS_NOTU.pdf"
   }
 ];
