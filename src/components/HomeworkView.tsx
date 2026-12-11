@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { getAssetUrl } from '../utils/assetUrl';
+import { downloadBinaryBlob } from '../utils/downloadHelper';
 import { 
   ClipboardCheck, 
   Sparkles, 
@@ -30,7 +31,10 @@ import {
   Wheat,
   Car,
   Compass,
-  ExternalLink
+  ExternalLink,
+  Eye,
+  Maximize2,
+  X
 } from 'lucide-react';
 
 interface HomeworkViewProps {
@@ -38,8 +42,9 @@ interface HomeworkViewProps {
 }
 
 export const HomeworkView: React.FC<HomeworkViewProps> = ({ onSelectTab }) => {
-  // Seçili ödev haftası (Varsayılan: 8. Hafta - Açık Uçlu Sorular)
-  const [activeHomeworkWeek, setActiveHomeworkWeek] = useState<8 | 4 | 3>(8);
+  // Seçili ödev (Varsayılan: PERFORMANS GÖREVİ - Kelime İşlemci)
+  const [activeHomeworkWeek, setActiveHomeworkWeek] = useState<'performans' | 8 | 4 | 3>('performans');
+  const [previewImage, setPreviewImage] = useState<{ src: string; title: string } | null>(null);
 
   // 8. Hafta Açık Uçlu Sorular Form State (localStorage destekli)
   const [week8Answers, setWeek8Answers] = useState<Record<number, string>>(() => {
@@ -398,6 +403,21 @@ export const HomeworkView: React.FC<HomeworkViewProps> = ({ onSelectTab }) => {
           {/* HAFTA SEÇİCİ SEKMELER */}
           <div className="pt-3 flex flex-wrap items-center gap-2.5">
             <button
+              onClick={() => setActiveHomeworkWeek('performans')}
+              className={`px-4 py-2 rounded-2xl text-xs sm:text-sm font-black transition-all flex items-center gap-2 shadow-sm cursor-pointer ${
+                activeHomeworkWeek === 'performans'
+                  ? 'bg-white text-rose-950 ring-2 ring-white/80 shadow-md scale-102'
+                  : 'bg-white/20 text-white hover:bg-white/30 border border-white/30'
+              }`}
+            >
+              <span>📄</span>
+              <span>PERFORMANS GÖREVİ - Kelime İşlemci</span>
+              <span className="px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black uppercase tracking-wider">
+                GÜNCEL &bull; AKTİF
+              </span>
+            </button>
+
+            <button
               onClick={() => setActiveHomeworkWeek(8)}
               className={`px-4 py-2 rounded-2xl text-xs sm:text-sm font-black transition-all flex items-center gap-2 shadow-sm cursor-pointer ${
                 activeHomeworkWeek === 8
@@ -407,9 +427,6 @@ export const HomeworkView: React.FC<HomeworkViewProps> = ({ onSelectTab }) => {
             >
               <span>⌨️</span>
               <span>8. Hafta Ödevi: Açık Uçlu Sorular</span>
-              <span className="px-1.5 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-black uppercase tracking-wider">
-                GÜNCEL &bull; AKTİF
-              </span>
             </button>
 
             <button
@@ -438,6 +455,126 @@ export const HomeworkView: React.FC<HomeworkViewProps> = ({ onSelectTab }) => {
           </div>
         </div>
       </div>
+
+      {/* ========================================================================= */}
+      {/* PERFORMANS GÖREVİ - KELİME İŞLEMCİ (SON TESLİM TARİHİ: 25 ARALIK 2026)     */}
+      {/* ========================================================================= */}
+      {activeHomeworkWeek === 'performans' && (
+        <section className="bg-white border-2 border-rose-200/90 rounded-3xl p-5 sm:p-7 shadow-xs space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-rose-100">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-gradient-to-r from-rose-100 via-pink-100 to-amber-100 text-rose-950 border border-rose-300">
+                  ⭐ Performans Görevi &bull; Aktif Ödev
+                </span>
+                <span className="text-xs font-black text-rose-800 bg-rose-50 border border-rose-300 px-3 py-1 rounded-full flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-rose-600" />
+                  <span>Son Teslim Tarihi: 25 ARALIK 2026</span>
+                </span>
+              </div>
+              <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-slate-900 mt-1 flex items-center gap-2.5">
+                <span>📝</span>
+                <span>PERFORMANS GÖREVİ - Kelime İşlemci</span>
+              </h3>
+              <p className="text-xs sm:text-sm font-semibold text-slate-500">
+                BTY.5.2.5 Kelime İşlemci Dosyası Geliştirme &bull; Güvenli İnternet Rehberim
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() =>
+                  downloadBinaryBlob(
+                    '/Performans_Gorevi_Kelime_Islemci_Guvenli_Internet_Rehberim.pdf',
+                    'Performans_Gorevi_Guvenli_Internet_Rehberim.pdf'
+                  )
+                }
+                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 hover:opacity-95 text-white font-black text-xs sm:text-sm transition shadow-md flex items-center gap-1.5 cursor-pointer"
+                title="Performans görevi PDF belgesini bilgisayarına indir"
+              >
+                <Download className="w-4 h-4" />
+                <span>PDF Ödevi İndir</span>
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  window.open(
+                    getAssetUrl('/Performans_Gorevi_Kelime_Islemci_Guvenli_Internet_Rehberim.pdf'),
+                    '_blank'
+                  )
+                }
+                className="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-950 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer"
+                title="PDF belgesini yeni sekmede tam sayfa görüntüle"
+              >
+                <ExternalLink className="w-4 h-4 text-rose-600" />
+                <span>Tarayıcıda Görüntüle</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Son Teslim Tarihi Vurgu Şeridi */}
+          <div className="bg-gradient-to-r from-amber-100 via-rose-50 to-pink-100 border-2 border-rose-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 text-rose-950 font-black text-sm sm:text-base">
+              <Calendar className="w-5 h-5 text-rose-600 shrink-0" />
+              <span>Son Teslim Tarihi: 25 ARALIK 2026</span>
+            </div>
+            <span className="text-xs font-bold text-slate-700">
+              Aşağıdaki sayfalara tıklayarak tam ekran inceleyebilir veya PDF olarak indirebilirsiniz.
+            </span>
+          </div>
+
+          {/* PDF Sayfa Önizlemeleri */}
+          <div className="bg-gradient-to-r from-indigo-950 via-slate-900 to-rose-950 text-white p-5 sm:p-6 rounded-2xl shadow-md border border-rose-400/30 space-y-4">
+            <div className="flex items-center justify-between text-xs text-rose-200">
+              <span className="font-semibold flex items-center gap-1.5">
+                <Eye className="w-3.5 h-3.5 text-pink-300" />
+                Performans Görevi Sayfa Önizlemeleri (Tam Ekran Büyütmek İçin Sayfaya Tıklayınız)
+              </span>
+              <span className="text-[11px] opacity-75">2 Sayfa</span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {[
+                './performans_kelime_islemci_sayfa-1.jpg',
+                './performans_kelime_islemci_sayfa-2.jpg'
+              ].map((pageSrc, pageIdx) => (
+                <div
+                  key={pageIdx}
+                  onClick={() =>
+                    setPreviewImage({
+                      src: getAssetUrl(pageSrc),
+                      title: `PERFORMANS GÖREVİ - Kelime İşlemci (Sayfa ${pageIdx + 1})`
+                    })
+                  }
+                  className="relative group rounded-xl overflow-hidden border border-white/20 bg-slate-900/80 cursor-pointer flex flex-col items-center justify-center p-2.5 hover:border-pink-400/60 transition shadow-md"
+                >
+                  <div className="w-full flex items-center justify-between text-[11px] font-bold text-pink-300 mb-2 px-1">
+                    <span className="px-2 py-0.5 rounded bg-black/60 border border-white/10">
+                      📄 Sayfa {pageIdx + 1}
+                    </span>
+                    <span className="text-[10px] text-slate-300 group-hover:text-pink-200 flex items-center gap-1">
+                      <Maximize2 className="w-3 h-3 text-pink-400" /> Tam Ekran İncele
+                    </span>
+                  </div>
+                  <img
+                    src={getAssetUrl(pageSrc)}
+                    alt={`PERFORMANS GÖREVİ - Kelime İşlemci Sayfa ${pageIdx + 1}`}
+                    className="w-full h-auto object-contain max-h-[560px] rounded-lg transition duration-300 group-hover:scale-102 bg-white"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-2">
+                    <span className="px-4 py-2 rounded-xl bg-white text-slate-900 font-bold text-xs shadow-lg flex items-center gap-1.5">
+                      <Maximize2 className="w-4 h-4 text-purple-600" />
+                      Sayfayı Büyüt &amp; İncele
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ========================================================================= */}
       {/* 8. HAFTA ÖDEVİ: AÇIK UÇLU SORULAR                                         */}
@@ -1231,6 +1368,57 @@ export const HomeworkView: React.FC<HomeworkViewProps> = ({ onSelectTab }) => {
           </div>
 
         </section>
+      )}
+
+      {/* Büyük Görsel İnceleme Modalı */}
+      {previewImage && (
+        <div
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in"
+          onClick={() => setPreviewImage(null)}
+        >
+          <div
+            className="relative max-w-4xl max-h-[92vh] w-full bg-slate-900 rounded-3xl p-4 sm:p-6 overflow-hidden flex flex-col shadow-2xl border border-white/20"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between pb-3 border-b border-white/10 text-white">
+              <div className="flex items-center gap-2">
+                <span className="text-pink-400 font-black">📄</span>
+                <h3 className="font-bold text-sm sm:text-base truncate">{previewImage.title}</h3>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    downloadBinaryBlob(
+                      '/Performans_Gorevi_Kelime_Islemci_Guvenli_Internet_Rehberim.pdf',
+                      'Performans_Gorevi_Guvenli_Internet_Rehberim.pdf'
+                    )
+                  }
+                  className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition flex items-center gap-1 cursor-pointer"
+                  title="PDF dosyasını bilgisayarına indir"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>PDF İndir</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewImage(null)}
+                  className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="flex-1 overflow-auto p-2 flex items-center justify-center">
+              <img
+                src={getAssetUrl(previewImage.src)}
+                alt={previewImage.title}
+                className="max-h-[75vh] w-auto object-contain rounded-xl shadow-lg"
+              />
+            </div>
+          </div>
+        </div>
       )}
 
     </div>

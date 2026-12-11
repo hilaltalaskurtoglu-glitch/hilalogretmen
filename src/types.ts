@@ -81,6 +81,7 @@ export interface LectureNote {
   homework?: string;
   tip?: string;
   term: '1. Dönem' | '2. Dönem';
+  period?: '1. Ara' | '2. Ara';
   recommendedWeek: string;
   icon: string;
   downloadUrl?: string;

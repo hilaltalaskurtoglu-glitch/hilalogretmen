@@ -44,6 +44,7 @@ export const LECTURE_NOTES: LectureNote[] = [
     ],
     tip: "💡 Bilişim Teknolojileri (BİT), hayatımızın her anında kullandığımız akıllı dijital araçlardır. Hem okulda hem evde zamandan tasarruf etmemizi ve bilgiye saniyeler içinde ulaşmamızı sağlar.",
     term: "1. Dönem",
+    period: "1. Ara",
     recommendedWeek: "1. Hafta",
     icon: "🌟"
   },
@@ -102,6 +103,7 @@ export const LECTURE_NOTES: LectureNote[] = [
     ],
     tip: "💡 Bilgisayar ve telefon karşısında doğru oturuş alışkanlığı kazanmak omurga ve göz sağlığımızı korur. Her 30 dakikada bir mola verip hareket etmek zihnimizi canlandırır ve okul başarımızı artırır.",
     term: "1. Dönem",
+    period: "1. Ara",
     recommendedWeek: "2. Hafta",
     icon: "🧘"
   },
@@ -155,6 +157,7 @@ export const LECTURE_NOTES: LectureNote[] = [
     homework: "ÖDEV: Yukarıda yer alan Dijital Vatandaşlığın 9 boyutundan 1 tanesi için web sitemde yer alan ödev bölümündeki tanımları okuyun ve a4 kağıdında afiş çalışması yaparak haftaya getirin.",
     tip: "💡 e-Devlet sayesinde zamandan ve kâğıttan tasarruf ederiz. Dijital vatandaşlığın boyutlarını öğrenip uygulayarak interneti bilinçli, güvenli ve sorumluluk sahibi bir şekilde kullanmalıyız.",
     term: "1. Dönem",
+    period: "1. Ara",
     recommendedWeek: "3. Hafta",
     icon: "🏛️"
   },
@@ -260,6 +263,7 @@ export const LECTURE_NOTES: LectureNote[] = [
     tip: "💡 Önemli İlke: Yapay zekâ bir araçtır; onu bilinçli ve sorumlu kullanmalıyız. Ödevlerimizde ve araştırmalarımızda güvenilir kaynaklardan teyit etmeli, kişisel verilerimizi korumalıyız.",
     homework: "📋 4. HAFTA ÖDEVİ - YAPAY ZEKÂNIN TEMELLERİ: 1. Yapay zekâ ile insan zekâsı arasındaki en temel fark sence nedir? 2. Sen bir yapay zekâ geliştiricisi olsaydın, hangi alanda çalışmak isterdin? Yapay zekâyı hangi sorunu çözmek için kullanırdın?",
     term: "1. Dönem",
+    period: "1. Ara",
     recommendedWeek: "4. Hafta",
     icon: "🤖"
   },
@@ -329,6 +333,7 @@ export const LECTURE_NOTES: LectureNote[] = [
       }
     ],
     term: "1. Dönem",
+    period: "1. Ara",
     recommendedWeek: "6. Hafta",
     icon: "💻"
   },
@@ -340,6 +345,7 @@ export const LECTURE_NOTES: LectureNote[] = [
     summary: "Klavyedeki tuşların işlevleri, silme tuşları (Backspace vs Delete), kısayol tuşları (Ctrl, Alt, Alt Gr, Shift), onay tuşu Enter, boşluk tuşu Space ve fonksiyon tuşları rehberi.",
     icon: "⌨️",
     term: "1. Dönem",
+    period: "1. Ara",
     recommendedWeek: "7. Hafta",
     imageSrc: "./klavye_tuslari_ve_gorevleri.jpg",
     downloadUrl: "./klavye_tuslari_ve_gorevleri.jpg",
@@ -389,6 +395,7 @@ export const LECTURE_NOTES: LectureNote[] = [
     summary: "7. Hafta Yazılım ve İşletim Sistemi ders notu öğretmenimiz tarafından PDF belgesi olarak hazırlanmıştır. Aşağıdaki butonları kullanarak ders notunu doğrudan tarayıcınızda açabilir veya PDF olarak indirebilirsiniz.",
     icon: "💻",
     term: "1. Dönem",
+    period: "1. Ara",
     recommendedWeek: "7. Hafta",
     previewPages: [
       "./7_hafta_yazilim_isletim_sistemi_sayfa-1.jpg",
@@ -406,6 +413,7 @@ export const LECTURE_NOTES: LectureNote[] = [
     summary: "8. Hafta Dosya ve Klasör Yönetimi ile Kapasite Birimleri ders notu öğretmenimiz tarafından PDF belgesi olarak hazırlanmıştır. Aşağıdaki düğmeleri kullanarak ders notunu doğrudan tam sayfa açabilir veya PDF olarak indirebilirsiniz.",
     icon: "📁",
     term: "1. Dönem",
+    period: "1. Ara",
     recommendedWeek: "8. Hafta",
     previewPages: [
       "./8_hafta_dosya_klasor_kapasite_sayfa-1.jpg",
@@ -423,6 +431,7 @@ export const LECTURE_NOTES: LectureNote[] = [
     summary: "9. Hafta Görsel İşleme ders notu öğretmenimiz tarafından PDF belgesi olarak hazırlanmıştır. Aşağıdaki düğmeleri kullanarak ders notunu doğrudan tam sayfa açabilir veya PDF olarak indirebilirsiniz.",
     icon: "🎨",
     term: "1. Dönem",
+    period: "1. Ara",
     recommendedWeek: "9. Hafta",
     previewPages: [
       "./9_hafta_gorsel_isleme_sayfa-1.jpg",
@@ -431,5 +440,22 @@ export const LECTURE_NOTES: LectureNote[] = [
     pdfSrc: "./9_Hafta_Gorsel_Isleme_Ders_Notu.pdf",
     downloadUrl: "./9_Hafta_Gorsel_Isleme_Ders_Notu.pdf",
     downloadName: "GORSEL_ISLEME_DERS_NOTU.pdf"
+  },
+  {
+    id: "not-11-12-hafta-kelime-islemci",
+    unit: "Dijital Ürün Tasarım ve Geliştirme",
+    title: "11-12. Hafta: Kelime İşlemci Programları Defter Notu (BTY.5.2.4)",
+    subtitle: "5. Sınıf Bilişim Teknolojileri ve Yazılım • Orijinal PDF Ders Notu",
+    summary: "11-12. Hafta Kelime İşlemci Programları defter notu öğretmenimiz tarafından PDF belgesi olarak hazırlanmıştır. Aşağıdaki düğmeleri kullanarak ders notunu doğrudan tam sayfa açabilir veya PDF olarak indirebilirsiniz.",
+    icon: "📝",
+    term: "1. Dönem",
+    period: "2. Ara",
+    recommendedWeek: "11-12. Hafta",
+    previewPages: [
+      "./11_12_hafta_kelime_islemci_sayfa-1.jpg"
+    ],
+    pdfSrc: "./11_12_Hafta_Kelime_Islemci_Defter_Notu.pdf",
+    downloadUrl: "./11_12_Hafta_Kelime_Islemci_Defter_Notu.pdf",
+    downloadName: "11-12_HAFTA-BTY_5.2.4_Defter_Notu.pdf"
   }
 ];

@@ -315,22 +315,22 @@ export const HomeHeroView: React.FC<HomeHeroViewProps> = ({
 
         <div
           onClick={() => onSelectTab('odev')}
-          className="cursor-pointer bg-gradient-to-r from-amber-50 via-orange-50 to-pink-50 border-2 border-amber-300 hover:border-amber-400 rounded-2xl p-3 px-4 flex items-center justify-between gap-3 shadow-2xs transition group"
+          className="cursor-pointer bg-gradient-to-r from-rose-50 via-amber-50 to-pink-50 border-2 border-rose-300 hover:border-rose-400 rounded-2xl p-3 px-4 flex items-center justify-between gap-3 shadow-2xs transition group"
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-8 h-8 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white flex items-center justify-center shrink-0 text-sm shadow-2xs">
-              📋
+            <span className="w-8 h-8 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white flex items-center justify-center shrink-0 text-sm shadow-2xs">
+              📝
             </span>
             <div className="min-w-0">
-              <span className="text-xs font-black text-slate-800 block truncate group-hover:text-amber-800">
-                4. Hafta Ödevi: Yapay Zekânın Temelleri
+              <span className="text-xs font-black text-slate-800 block truncate group-hover:text-rose-800">
+                PERFORMANS GÖREVİ - Kelime İşlemci (Son Teslim: 25 ARALIK 2026)
               </span>
               <span className="text-[11px] text-slate-500 block truncate">
-                İnsan zekâsı vs YZ ve geleceğin yapay zekâ geliştiricisi araştırma görevi.
+                Güvenli İnternet Rehberim belgesi hazırlama görevi ve PDF yönergesi.
               </span>
             </div>
           </div>
-          <span className="shrink-0 text-xs font-bold text-amber-700 group-hover:translate-x-0.5 transition flex items-center gap-1">
+          <span className="shrink-0 text-xs font-bold text-rose-700 group-hover:translate-x-0.5 transition flex items-center gap-1">
             <span>Ödev</span>
             <span>&rarr;</span>
           </span>

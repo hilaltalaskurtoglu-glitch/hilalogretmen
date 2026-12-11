@@ -1,8 +1,58 @@
 import React, { useState } from 'react';
 import { LECTURE_NOTES } from '../data/lectureNotesData';
-import { FileText, Printer, Search, Sparkles, BookOpen, CheckCircle2, Lightbulb, ClipboardCheck, ArrowRight, Gamepad2, ExternalLink, Download, Eye, Maximize2, X } from 'lucide-react';
+import { FileText, Printer, Search, Sparkles, BookOpen, CheckCircle2, Lightbulb, ClipboardCheck, ArrowRight, Gamepad2, ExternalLink, Download, Eye, Maximize2, X, ChevronDown, FolderOpen } from 'lucide-react';
 import { ComputerSystemHierarchy } from './ComputerSystemHierarchy';
 import { getAssetUrl } from '../utils/assetUrl';
+
+type PeriodKey = '1-1' | '1-2' | '2-1' | '2-2';
+
+const PERIOD_GROUPS: {
+  key: PeriodKey;
+  term: '1. Dönem' | '2. Dönem';
+  period: '1. Ara' | '2. Ara';
+  title: string;
+  subtitle: string;
+  gradient: string;
+}[] = [
+  {
+    key: '1-1',
+    term: '1. Dönem',
+    period: '1. Ara',
+    title: '1. Dönem 1. Ara',
+    subtitle: '1 – 9. Haftalar',
+    gradient: 'from-[#EC4899] to-[#8B5CF6]'
+  },
+  {
+    key: '1-2',
+    term: '1. Dönem',
+    period: '2. Ara',
+    title: '1. Dönem 2. Ara',
+    subtitle: '10 – 18. Haftalar',
+    gradient: 'from-[#8B5CF6] to-[#3B82F6]'
+  },
+  {
+    key: '2-1',
+    term: '2. Dönem',
+    period: '1. Ara',
+    title: '2. Dönem 1. Ara',
+    subtitle: '19 – 26. Haftalar',
+    gradient: 'from-[#0EA5E9] to-[#6366F1]'
+  },
+  {
+    key: '2-2',
+    term: '2. Dönem',
+    period: '2. Ara',
+    title: '2. Dönem 2. Ara',
+    subtitle: '27 – 36. Haftalar',
+    gradient: 'from-[#10B981] to-[#0284C7]'
+  }
+];
+
+const getNotePeriodKey = (note: { term: '1. Dönem' | '2. Dönem'; period?: '1. Ara' | '2. Ara' }): PeriodKey => {
+  const termNum = note.term === '2. Dönem' ? '2' : '1';
+  const periodNum = note.period === '2. Ara' ? '2' : '1';
+  return `${termNum}-${periodNum}` as PeriodKey;
+};
 
 interface LectureNotesViewProps {
   onSelectTab?: (tab: string) => void;
@@ -11,7 +61,13 @@ interface LectureNotesViewProps {
 
 export const LectureNotesView: React.FC<LectureNotesViewProps> = ({ onSelectTab, selectedNoteId }) => {
   const [searchTerm, setSearchTerm] = useState('');
-  const [termFilter, setTermFilter] = useState<'all' | '1. Dönem' | '2. Dönem'>('all');
+  const [periodFilter, setPeriodFilter] = useState<'all' | PeriodKey>('all');
+  const [openPeriods, setOpenPeriods] = useState<Record<PeriodKey, boolean>>({
+    '1-1': false,
+    '1-2': false,
+    '2-1': false,
+    '2-2': false
+  });
   const [previewImage, setPreviewImage] = useState<{ src: string; title: string } | null>(null);
 
   // Reliable Binary Blob Download to prevent SPA HTML fallback corruption
@@ -35,11 +91,16 @@ export const LectureNotesView: React.FC<LectureNotesViewProps> = ({ onSelectTab,
     }
   };
 
-  // If a note was selected from the homepage or sidebar menu, smoothly scroll down to it
+  // If a note was selected from the homepage or sidebar menu, expand its period and smoothly scroll down to it
   React.useEffect(() => {
     if (selectedNoteId) {
-      setTermFilter('all');
+      const targetNote = LECTURE_NOTES.find(n => n.id === selectedNoteId);
+      setPeriodFilter('all');
       setSearchTerm('');
+      if (targetNote) {
+        const key = getNotePeriodKey(targetNote);
+        setOpenPeriods(prev => ({ ...prev, [key]: true }));
+      }
       const timer = setTimeout(() => {
         const el = document.getElementById(`lecture-note-${selectedNoteId}`);
         if (el) {
@@ -49,14 +110,27 @@ export const LectureNotesView: React.FC<LectureNotesViewProps> = ({ onSelectTab,
             el.classList.remove('ring-4', 'ring-purple-400', 'ring-offset-2');
           }, 2500);
         }
-      }, 150);
+      }, 180);
       return () => clearTimeout(timer);
     }
   }, [selectedNoteId]);
 
+  const togglePeriod = (key: PeriodKey) => {
+    setOpenPeriods(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const handleSelectPeriodTab = (filter: 'all' | PeriodKey) => {
+    setPeriodFilter(filter);
+    if (filter !== 'all') {
+      setOpenPeriods(prev => ({ ...prev, [filter]: true }));
+    }
+  };
+
+  const isSearching = searchTerm.trim() !== '';
+
   const filteredNotes = LECTURE_NOTES.filter(note => {
-    if (termFilter !== 'all' && note.term !== termFilter) return false;
-    if (searchTerm.trim() !== '') {
+    if (periodFilter !== 'all' && getNotePeriodKey(note) !== periodFilter) return false;
+    if (isSearching) {
       const q = searchTerm.toLowerCase();
       const match =
         note.title.toLowerCase().includes(q) ||
@@ -77,6 +151,8 @@ export const LectureNotesView: React.FC<LectureNotesViewProps> = ({ onSelectTab,
     return true;
   });
 
+  const visibleGroups = PERIOD_GROUPS.filter(g => periodFilter === 'all' || periodFilter === g.key);
+
   return (
     <div className="space-y-6">
       {/* Header Banner */}
@@ -90,13 +166,13 @@ export const LectureNotesView: React.FC<LectureNotesViewProps> = ({ onSelectTab,
               5. Sınıf Bilişim Teknolojileri ve Yazılım Ders Notları
             </h2>
             <p className="text-sm md:text-base text-slate-600 mt-1">
-              Öğrencilerimiz için ünite özetleri, önemli kavramlar, sınav ipuçları ve akıllı tahta konu anlatım kartları.
+              Dönem ve ara dönem başlıkları altında ünite özetleri, görsel sayfalar ve indirilebilir PDF ders notları.
             </p>
           </div>
 
           <button
             onClick={() => window.print()}
-            className="self-start md:self-auto px-4 py-2.5 bg-gradient-to-r from-[#EC4899] via-[#8B5CF6] to-[#3B82F6] hover:opacity-95 text-white font-bold rounded-xl text-xs md:text-sm transition flex items-center gap-2 shadow-xs shrink-0 print:hidden"
+            className="self-start md:self-auto px-4 py-2.5 bg-gradient-to-r from-[#EC4899] via-[#8B5CF6] to-[#3B82F6] hover:opacity-95 text-white font-bold rounded-xl text-xs md:text-sm transition flex items-center gap-2 shadow-xs shrink-0 print:hidden cursor-pointer"
           >
             <Printer className="w-4 h-4" />
             <span>Notları Yazdır / PDF</span>
@@ -104,41 +180,42 @@ export const LectureNotesView: React.FC<LectureNotesViewProps> = ({ onSelectTab,
         </div>
 
         {/* Filter & Search Bar */}
-        <div className="pt-4 border-t border-pink-100 flex flex-col sm:flex-row items-center justify-between gap-3 print:hidden">
-          <div className="flex items-center gap-2 w-full sm:w-auto">
+        <div className="pt-4 border-t border-pink-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3 print:hidden">
+          <div className="flex flex-wrap items-center gap-2">
             <button
-              onClick={() => setTermFilter('all')}
-              className={`px-3.5 py-1.5 rounded-xl font-bold text-xs md:text-sm transition ${
-                termFilter === 'all'
+              onClick={() => handleSelectPeriodTab('all')}
+              className={`px-3.5 py-1.5 rounded-xl font-bold text-xs md:text-sm transition cursor-pointer ${
+                periodFilter === 'all'
                   ? 'bg-gradient-to-r from-[#EC4899] to-[#3B82F6] text-white shadow-xs'
                   : 'bg-pink-50/50 text-slate-600 hover:bg-pink-100/60'
               }`}
             >
-              Tüm Notlar ({LECTURE_NOTES.length})
+              Tüm Başlıklar ({LECTURE_NOTES.length})
             </button>
-            <button
-              onClick={() => setTermFilter('1. Dönem')}
-              className={`px-3.5 py-1.5 rounded-xl font-bold text-xs md:text-sm transition ${
-                termFilter === '1. Dönem'
-                  ? 'bg-gradient-to-r from-[#EC4899] to-[#8B5CF6] text-white shadow-xs'
-                  : 'bg-pink-50/50 text-slate-600 hover:bg-pink-100/60'
-              }`}
-            >
-              1. Dönem Konuları
-            </button>
-            <button
-              onClick={() => setTermFilter('2. Dönem')}
-              className={`px-3.5 py-1.5 rounded-xl font-bold text-xs md:text-sm transition ${
-                termFilter === '2. Dönem'
-                  ? 'bg-gradient-to-r from-[#8B5CF6] to-[#3B82F6] text-white shadow-xs'
-                  : 'bg-pink-50/50 text-slate-600 hover:bg-pink-100/60'
-              }`}
-            >
-              2. Dönem Konuları
-            </button>
+            {PERIOD_GROUPS.map(group => {
+              const count = LECTURE_NOTES.filter(n => getNotePeriodKey(n) === group.key).length;
+              return (
+                <button
+                  key={group.key}
+                  onClick={() => handleSelectPeriodTab(group.key)}
+                  className={`px-3.5 py-1.5 rounded-xl font-bold text-xs md:text-sm transition cursor-pointer flex items-center gap-1.5 ${
+                    periodFilter === group.key
+                      ? `bg-gradient-to-r ${group.gradient} text-white shadow-xs`
+                      : 'bg-pink-50/50 text-slate-600 hover:bg-pink-100/60'
+                  }`}
+                >
+                  <span>{group.title}</span>
+                  <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${
+                    periodFilter === group.key ? 'bg-white/25 text-white' : 'bg-white text-purple-800 border border-pink-200'
+                  }`}>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="relative w-full sm:w-72">
+          <div className="relative w-full lg:w-72">
             <Search className="w-4 h-4 text-purple-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -151,9 +228,71 @@ export const LectureNotesView: React.FC<LectureNotesViewProps> = ({ onSelectTab,
         </div>
       </div>
 
-      {/* Notes Cards */}
-      <div className="space-y-6">
-        {filteredNotes.map(note => (
+      {/* 4 Period Headings + Notes Cards */}
+      <div className="space-y-4">
+        {visibleGroups.map(group => {
+          const groupNotes = filteredNotes.filter(n => getNotePeriodKey(n) === group.key);
+          const isExpanded = periodFilter !== 'all' || isSearching || openPeriods[group.key];
+
+          return (
+            <section
+              key={group.key}
+              className="bg-white/85 border-2 border-pink-100 rounded-3xl overflow-hidden shadow-xs"
+            >
+              {/* Dönem / Ara Dönem Başlığı */}
+              <button
+                type="button"
+                onClick={() => {
+                  if (periodFilter !== 'all') {
+                    setPeriodFilter('all');
+                    setOpenPeriods(prev => ({ ...prev, [group.key]: true }));
+                  } else {
+                    togglePeriod(group.key);
+                  }
+                }}
+                className="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-left hover:bg-pink-50/40 transition cursor-pointer"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className={`w-11 h-11 rounded-2xl bg-gradient-to-br ${group.gradient} text-white flex items-center justify-center shrink-0 shadow-xs`}>
+                    <FolderOpen className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className="text-lg sm:text-xl font-black text-slate-800">
+                        {group.title}
+                      </h3>
+                      <span className="text-xs font-bold text-purple-900 bg-gradient-to-r from-pink-100 to-blue-100 border border-pink-200 px-2.5 py-0.5 rounded-full">
+                        {groupNotes.length} Ders Notu
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">
+                      {group.subtitle} &bull; {groupNotes.length > 0 ? 'İçerikleri görüntülemek için tıklayın' : 'Henüz ders notu eklenmedi'}
+                    </p>
+                  </div>
+                </div>
+
+                <ChevronDown
+                  className={`w-5 h-5 text-purple-700 shrink-0 transition-transform duration-200 ${
+                    isExpanded ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {/* Dönem Altındaki Ders Notları */}
+              {isExpanded && (
+                <div className="px-4 sm:px-6 pb-6 pt-2 border-t border-pink-100 space-y-6 bg-gradient-to-b from-pink-50/20 to-white">
+                  {groupNotes.length === 0 ? (
+                    <div className="bg-white border border-dashed border-pink-200 rounded-2xl p-6 text-center space-y-1.5">
+                      <span className="text-2xl block">📝</span>
+                      <p className="text-sm font-black text-slate-700">
+                        {group.title} için henüz ders notu eklenmemiştir.
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        Ders işlendikçe bu ara döneme ait PDF ve özet notlar burada listelenecektir.
+                      </p>
+                    </div>
+                  ) : (
+                    groupNotes.map(note => (
           <div
             key={note.id}
             id={`lecture-note-${note.id}`}
@@ -680,14 +819,20 @@ export const LectureNotesView: React.FC<LectureNotesViewProps> = ({ onSelectTab,
               <span className="text-purple-900 font-extrabold">Hilal KURTOĞLU &bull; Bilgisayar ve Öğretim Teknolojileri Öğretmeni</span>
             </div>
           </div>
-        ))}
+                    ))
+                  )}
+                </div>
+              )}
+            </section>
+          );
+        })}
 
-        {filteredNotes.length === 0 && (
+        {filteredNotes.length === 0 && isSearching && (
           <div className="bg-white border-2 border-pink-100 rounded-3xl p-10 text-center space-y-3 shadow-xs">
             <span className="text-4xl block">📝</span>
             <h3 className="text-lg font-black text-slate-800">Henüz Not Bulunamadı</h3>
             <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
-              Arama kriterlerinize veya seçtiğiniz döneme ait henüz ders notu eklenmemiştir.
+              Arama kriterlerinize ait ders notu bulunamadı.
             </p>
           </div>
         )}

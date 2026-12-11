@@ -4,6 +4,7 @@ import { CURRICULUM_WEEKS } from '../data/curriculumData';
 import { GAMES_REGISTRY } from '../data/gamesData';
 import { LECTURE_NOTES } from '../data/lectureNotesData';
 import { Material } from '../types';
+import { getAssetUrl } from '../utils/assetUrl';
 
 interface SidebarProps {
   onSelectWeek: (term: 1 | 2, period: 1 | 2, periodWeek: number) => void;
@@ -376,11 +377,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <div className="flex items-center gap-1.5">
                     <span className="block font-black text-xs sm:text-sm">ÖDEV</span>
                     <span className="px-1.5 py-0.2 rounded-full bg-white/25 text-[10px] font-black uppercase tracking-wider text-white">
-                      4. Hafta
+                      Performans
                     </span>
                   </div>
                   <span className="block text-[11px] text-amber-100 font-medium truncate">
-                    Yapay Zekânın Temelleri &bull; Tıklayın
+                    Kelime İşlemci &bull; 25 Aralık 2026
                   </span>
                 </div>
               </div>
@@ -395,11 +396,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
             {openOdevMenu && (
               <div className="mt-1.5 p-1.5 bg-slate-900/95 backdrop-blur-md border-2 border-amber-400/40 rounded-2xl shadow-xl space-y-1 animate-in fade-in slide-in-from-top-2 duration-150 z-20">
                 <div className="px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-300/80 flex items-center justify-between border-b border-white/10">
-                  <span>4. Hafta Aktif Ödevi</span>
-                  <span className="text-[9px] bg-emerald-500/30 text-emerald-300 px-1.5 py-0.2 rounded-md font-bold">GÜNCEL</span>
+                  <span>Aktif Performans Görevi</span>
+                  <span className="text-[9px] bg-rose-500/30 text-rose-200 px-1.5 py-0.2 rounded-md font-bold">25 ARALIK</span>
                 </div>
 
-                {/* 4. Hafta Ödev Başlığı */}
+                {/* Performans Görevi Başlığı */}
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
@@ -408,31 +409,55 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   }}
                   className="w-full text-left p-2 rounded-xl hover:bg-white/10 transition-colors flex items-center gap-2.5 group cursor-pointer"
                 >
-                  <span className="w-7 h-7 rounded-lg bg-orange-500/20 text-orange-300 flex items-center justify-center text-xs shrink-0">
-                    🧠
+                  <span className="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center text-xs shrink-0">
+                    📝
                   </span>
                   <div className="flex-1 min-w-0">
                     <div className="font-bold text-xs text-white truncate group-hover:text-amber-300">
-                      4. Hafta: Yapay Zekânın Temelleri
+                      PERFORMANS GÖREVİ - Kelime İşlemci
                     </div>
-                    <span className="block text-[10px] text-slate-300/80 truncate">
-                      İnsan vs YZ Farkı &amp; Geleceğin Geliştiricisi
+                    <span className="block text-[10px] text-rose-300 font-semibold truncate">
+                      Son Teslim Tarihi: 25 ARALIK 2026
                     </span>
                   </div>
                   <ChevronRight className="w-3.5 h-3.5 text-amber-400 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition shrink-0" />
                 </button>
 
-                {/* Ödev Soruları Özeti */}
-                <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-100 space-y-1">
-                  <div className="font-bold text-amber-300 flex items-center gap-1 text-[10px]">
-                    <span>✨</span>
-                    <span>4. Hafta Ödev Soruları:</span>
+                {/* 8. Hafta Ödevi */}
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleTabClick('odev');
+                    onCloseMobile();
+                  }}
+                  className="w-full text-left p-1.5 px-2 rounded-xl hover:bg-white/5 transition-colors flex items-center gap-2 group cursor-pointer border-t border-white/5"
+                >
+                  <span className="text-xs">⌨️</span>
+                  <div className="flex-1 min-w-0">
+                    <span className="text-[11px] font-bold text-slate-300 truncate block group-hover:text-amber-300">
+                      8. Hafta: Açık Uçlu Sorular
+                    </span>
                   </div>
-                  <p className="text-[10px] text-slate-300 leading-snug">
-                    1. Yapay zekâ ile insan zekâsı arasındaki en temel fark sence nedir?<br/>
-                    2. Sen bir YZ geliştiricisi olsaydın, hangi sorunu çözmek için kullanırdın?
-                  </p>
-                </div>
+                  <span className="text-[9px] bg-white/10 text-slate-400 px-1 rounded">Ödev</span>
+                </button>
+
+                {/* 4. Hafta Ödevi */}
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleTabClick('odev');
+                    onCloseMobile();
+                  }}
+                  className="w-full text-left p-1.5 px-2 rounded-xl hover:bg-white/5 transition-colors flex items-center gap-2 group cursor-pointer border-t border-white/5"
+                >
+                  <span className="text-xs">🧠</span>
+                  <div className="flex-1 min-w-0">
+                    <span className="text-[11px] font-bold text-slate-300 truncate block group-hover:text-amber-300">
+                      4. Hafta: Yapay Zekâ Temelleri
+                    </span>
+                  </div>
+                  <span className="text-[9px] bg-white/10 text-slate-400 px-1 rounded">Arşiv</span>
+                </button>
 
                 {/* 3. Hafta Önceki Ödev (Arşiv) */}
                 <button
@@ -462,20 +487,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     }}
                     className="flex-1 text-center py-1.5 rounded-lg bg-gradient-to-r from-amber-500/30 to-orange-500/30 hover:from-amber-500/40 hover:to-orange-500/40 text-amber-200 font-bold text-[11px] transition border border-amber-500/40 flex items-center justify-center gap-1 cursor-pointer"
                   >
-                    <span>📋 Ödev Formu</span>
+                    <span>📋 Ödev Sayfası</span>
                   </button>
 
                   <a
-                    href="/odev-4-hafta-yapay-zeka.html"
+                    href={getAssetUrl('/Performans_Gorevi_Kelime_Islemci_Guvenli_Internet_Rehberim.pdf')}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => {
                       e.stopPropagation();
                     }}
-                    className="px-2.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-bold text-[11px] transition flex items-center justify-center gap-1 shadow-xs"
-                    title="4. Hafta ödevini A4 formunda yazdır veya PDF al"
+                    className="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-[11px] transition flex items-center justify-center gap-1 shadow-xs"
+                    title="Performans Görevi PDF belgesini görüntüle"
                   >
-                    <span>🖨️ Yazdır / PDF</span>
+                    <span>📄 PDF Aç</span>
                   </a>
                 </div>
               </div>
@@ -630,41 +655,67 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <span className="text-[9px] bg-purple-400/20 text-purple-300 px-1.5 py-0.2 rounded-md">5. Sınıf BTY</span>
                 </div>
 
-                {LECTURE_NOTES.map(note => (
-                  <button
-                    key={note.id}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      if (onSelectNote) {
-                        onSelectNote(note.id);
-                      } else {
-                        handleTabClick('ders-notlari');
-                      }
-                      onCloseMobile();
-                    }}
-                    className="w-full text-left p-2 rounded-xl hover:bg-white/10 transition-colors flex items-center gap-2.5 group cursor-pointer"
-                  >
-                    <span className="w-7 h-7 rounded-lg bg-white/10 text-white flex items-center justify-center text-sm shrink-0 group-hover:scale-110 transition-transform">
-                      {note.icon || '📄'}
-                    </span>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-xs text-white truncate group-hover:text-pink-300 transition-colors">
-                          {note.recommendedWeek}: {note.title}
+                {[
+                  { title: '1. Dönem 1. Ara', term: '1. Dönem', period: '1. Ara' },
+                  { title: '1. Dönem 2. Ara', term: '1. Dönem', period: '2. Ara' },
+                  { title: '2. Dönem 1. Ara', term: '2. Dönem', period: '1. Ara' },
+                  { title: '2. Dönem 2. Ara', term: '2. Dönem', period: '2. Ara' }
+                ].map(grp => {
+                  const grpNotes = LECTURE_NOTES.filter(
+                    n => n.term === grp.term && (n.period || '1. Ara') === grp.period
+                  );
+                  return (
+                    <div key={grp.title} className="pt-1">
+                      <div className="px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-pink-300/90 flex items-center justify-between border-b border-white/10">
+                        <span>{grp.title}</span>
+                        <span className="text-[9px] bg-white/10 text-slate-300 px-1.5 py-0.2 rounded-md">
+                          {grpNotes.length}
                         </span>
-                        {(note.id === 'not-4-hafta-yapay-zeka' || note.id === 'not-6-hafta-bilgisayar-sistemleri') && (
-                          <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-pink-500/30 text-pink-300 shrink-0 animate-pulse">
-                            Yeni
-                          </span>
-                        )}
                       </div>
-                      <span className="block text-[10px] text-slate-300/80 truncate">
-                        {note.unit}
-                      </span>
+                      {grpNotes.length === 0 ? (
+                        <div className="px-2.5 py-1 text-[10px] text-slate-400 italic">
+                          Henüz not eklenmedi
+                        </div>
+                      ) : (
+                        grpNotes.map(note => (
+                          <button
+                            key={note.id}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (onSelectNote) {
+                                onSelectNote(note.id);
+                              } else {
+                                handleTabClick('ders-notlari');
+                              }
+                              onCloseMobile();
+                            }}
+                            className="w-full text-left p-2 rounded-xl hover:bg-white/10 transition-colors flex items-center gap-2.5 group cursor-pointer"
+                          >
+                            <span className="w-7 h-7 rounded-lg bg-white/10 text-white flex items-center justify-center text-sm shrink-0 group-hover:scale-110 transition-transform">
+                              {note.icon || '📄'}
+                            </span>
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-1.5">
+                                <span className="font-bold text-xs text-white truncate group-hover:text-pink-300 transition-colors">
+                                  {note.recommendedWeek}: {note.title}
+                                </span>
+                                {note.id === 'not-11-12-hafta-kelime-islemci' && (
+                                  <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-pink-500/30 text-pink-300 shrink-0 animate-pulse">
+                                    Yeni
+                                  </span>
+                                )}
+                              </div>
+                              <span className="block text-[10px] text-slate-300/80 truncate">
+                                {note.unit}
+                              </span>
+                            </div>
+                            <ChevronRight className="w-3.5 h-3.5 text-pink-400 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition shrink-0" />
+                          </button>
+                        ))
+                      )}
                     </div>
-                    <ChevronRight className="w-3.5 h-3.5 text-pink-400 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition shrink-0" />
-                  </button>
-                ))}
+                  );
+                })}
 
                 {/* Tüm Ders Notlarını Gör Butonu */}
                 <button
