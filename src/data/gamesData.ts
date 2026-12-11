@@ -13,6 +13,23 @@ export interface GameItem {
 
 export const GAMES_REGISTRY: GameItem[] = [
   {
+    id: 'bicimlendirme-komutlari-oyunu',
+    title: '11-12 Hafta Kelime İşlemci Biçimlendirme Komutları Oyunu',
+    subtitle: '5. Sınıf · 11-12. Hafta – Kelime İşlemci Yazı ve Paragraf Biçimlendirme Komutları',
+    weekTag: '11-12. Hafta',
+    description: 'Kelime işlemcide Kalın, İtalik, Altı Çizili, Hizalama, Madde İşareti, Numaralandırma, Yazı Rengi, Vurgu Rengi ve Yazı Tipi gibi 17 farklı biçimlendirme komutunu ekrandaki görünüme bakarak doğru tahmin edin!',
+    icon: '✍️',
+    accentColor: 'purple',
+    iframeUrl: './bicimlendirme-komutlari-oyunu.html',
+    tags: ['Kelime İşlemci', 'Biçimlendirme Komutları', '11-12. Hafta', 'BTY.5.2.4', 'Akıllı Tahta'],
+    features: [
+      '17 Farklı Biçimlendirme Komutu (Kalın, İtalik, Altı/Üstü Çizili, Alt/Üst Simge vb.)',
+      'Hizalama Araçları (Sola, Ortala, Sağa, İki Yana Yasla) & Liste Komutları',
+      'Gerçek Araç İkonlarıyla Görsel Seçenekler ve Anlık Puanlama (10 Puan/Soru)',
+      'Akıllı Tahta, Tablet ve Bilgisayarlarla %100 Uyumlu'
+    ]
+  },
+  {
     id: 'dosya-uzantisi-avcisi',
     title: '8. Hafta Dosya Uzantısı Avcısı',
     subtitle: '5. Sınıf · 8. Hafta – Dosya Türleri ve Uzantıları Avlama Oyunu',

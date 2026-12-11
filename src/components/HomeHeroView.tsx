@@ -226,21 +226,17 @@ export const HomeHeroView: React.FC<HomeHeroViewProps> = ({
               🎮 Eğitsel Ders Oyunları
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
-              {activeHomeGame === 'yapay-zeka'
-                ? 'Son Eklenen Oyun: 4. Hafta Yapay Zekâ Temelleri – Bilgini Ölç interaktif bilgi yarışması.'
-                : activeHomeGame === 'dijital-kimlik'
-                ? '3. Hafta: Dijital Kimlik, Dijital Ayak İzi ve Vatandaşlık Uygulamaları interaktif oyunu.'
-                : 'Tüm üniteleri kapsayan 5 seviyeli Bilişim Kahramanı macera ve rozet oyunu.'}
+              {GAMES_REGISTRY.find(g => g.id === activeHomeGame)?.subtitle || 'Tüm üniteleri kapsayan interaktif ders oyunları.'}
             </p>
           </div>
 
           {/* Quick Game Switcher Buttons & Fullscreen Action */}
           <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-auto">
-            <div className="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
+            <div className="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
               {GAMES_REGISTRY.map(game => (
                 <button
                   key={game.id}
-                  onClick={() => setActiveHomeGame(game.id as 'yapay-zeka' | 'dijital-kimlik' | 'bilisim-kahramani')}
+                  onClick={() => setActiveHomeGame(game.id)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-black transition flex items-center gap-1.5 cursor-pointer ${
                     activeHomeGame === game.id
                       ? game.accentColor === 'blue'
@@ -277,15 +273,30 @@ export const HomeHeroView: React.FC<HomeHeroViewProps> = ({
         </div>
 
         {/* Embedded Active Game Component */}
-        {activeHomeGame === 'donanim-avcisi' ? (
-          <DonanimAvcisiGame onBackToHome={() => handleLaunchGameFullscreen('donanim-avcisi')} />
-        ) : activeHomeGame === 'yapay-zeka-kasifleri' ? (
-          <YapayZekaKasifleriGame onBackToHome={() => handleLaunchGameFullscreen('yapay-zeka-kasifleri')} />
-        ) : activeHomeGame === 'dijital-kimlik' ? (
-          <DigitalIdentityGame />
-        ) : (
-          <BilisimKahramaniGame />
-        )}
+        {(() => {
+          const selectedHomeGame = GAMES_REGISTRY.find(g => g.id === activeHomeGame);
+          if (selectedHomeGame?.iframeUrl) {
+            return (
+              <div className="w-full h-[640px] bg-white rounded-3xl overflow-hidden shadow-xs border-2 border-pink-200/90">
+                <iframe
+                  src={getAssetUrl(selectedHomeGame.iframeUrl)}
+                  title={selectedHomeGame.title}
+                  className="w-full h-full border-0"
+                />
+              </div>
+            );
+          }
+          if (activeHomeGame === 'donanim-avcisi') {
+            return <DonanimAvcisiGame onBackToHome={() => handleLaunchGameFullscreen('donanim-avcisi')} />;
+          }
+          if (activeHomeGame === 'yapay-zeka-kasifleri') {
+            return <YapayZekaKasifleriGame onBackToHome={() => handleLaunchGameFullscreen('yapay-zeka-kasifleri')} />;
+          }
+          if (activeHomeGame === 'dijital-kimlik') {
+            return <DigitalIdentityGame />;
+          }
+          return <BilisimKahramaniGame />;
+        })()}
       </section>
 
       {/* 4. Duyurular ve Ödev Hızlı Bilgilendirme Şeritleri */}
