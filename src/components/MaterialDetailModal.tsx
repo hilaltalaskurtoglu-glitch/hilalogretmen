@@ -179,7 +179,7 @@ export const MaterialDetailModal: React.FC<MaterialDetailModalProps> = ({
         <div className="bg-gradient-to-r from-[#EC4899] via-[#8B5CF6] to-[#3B82F6] text-white p-4 sm:p-5 flex items-center justify-between gap-3 shrink-0 shadow-md">
           <div className="min-w-0 flex items-center gap-3">
             <span className="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-xl shrink-0">
-              {isImage ? '🖼️' : isActivity ? '🧩' : isGame ? '🎮' : isPdf ? '📄' : '📁'}
+              {isImage ? '🖼️' : material.type === 'sunum' ? '📊' : isActivity ? '🧩' : isGame ? '🎮' : isPdf ? '📄' : '📁'}
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">

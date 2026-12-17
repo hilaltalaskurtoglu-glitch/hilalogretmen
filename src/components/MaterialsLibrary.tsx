@@ -135,25 +135,44 @@ export const MaterialsLibrary: React.FC<MaterialsLibraryProps> = ({
           </div>
         </div>
 
-        {/* ALT BÖLÜM SEÇİCİ BAŞLIKLARI: MATERYALLER | POSTERLER | ETKİNLİK KÂĞITLARI | TESTLER */}
+        {/* ALT BÖLÜM SEÇİCİ BAŞLIKLARI: MATERYALLER | SUNUMLAR | POSTERLER | ETKİNLİK KÂĞITLARI | TESTLER */}
         <div className="pt-2 border-t border-pink-100">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
             <button
               onClick={() => {
                 setSubSection('materyaller');
                 setSelectedType('all');
               }}
               className={`p-3 rounded-2xl font-black text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer border-2 ${
-                subSection === 'materyaller' && selectedType !== 'etkinlik'
+                subSection === 'materyaller' && selectedType !== 'etkinlik' && selectedType !== 'sunum'
                   ? 'bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 text-white border-transparent shadow-md shadow-pink-500/20'
                   : 'bg-pink-50/50 hover:bg-pink-100/70 text-slate-700 border-pink-200/60'
               }`}
             >
               <span>📚 Tüm Materyaller</span>
               <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
-                subSection === 'materyaller' && selectedType !== 'etkinlik' ? 'bg-white/20 text-white' : 'bg-pink-200/60 text-purple-900'
+                subSection === 'materyaller' && selectedType !== 'etkinlik' && selectedType !== 'sunum' ? 'bg-white/20 text-white' : 'bg-pink-200/60 text-purple-900'
               }`}>
                 {materials.length}
+              </span>
+            </button>
+
+            <button
+              onClick={() => {
+                setSubSection('materyaller');
+                setSelectedType('sunum');
+              }}
+              className={`p-3 rounded-2xl font-black text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer border-2 ${
+                subSection === 'materyaller' && selectedType === 'sunum'
+                  ? 'bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white border-transparent shadow-md shadow-blue-500/20'
+                  : 'bg-blue-50/50 hover:bg-blue-100/70 text-slate-700 border-blue-200/60'
+              }`}
+            >
+              <span>📊 Sunumlar</span>
+              <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                subSection === 'materyaller' && selectedType === 'sunum' ? 'bg-white/20 text-white' : 'bg-blue-200/60 text-blue-900'
+              }`}>
+                {materials.filter(m => m.type === 'sunum').length} Sunum
               </span>
             </button>
 
@@ -256,7 +275,7 @@ export const MaterialsLibrary: React.FC<MaterialsLibraryProps> = ({
                   : 'bg-pink-50/50 text-slate-600 hover:bg-pink-100/60'
               }`}
             >
-              <span>📊 Sunumlar (pptx/pdf)</span>
+              <span>📊 Sunumlar (html/pptx/pdf)</span>
             </button>
             <button
               onClick={() => setSelectedType('dokuman')}

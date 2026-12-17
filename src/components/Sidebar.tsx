@@ -699,7 +699,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                 <span className="font-bold text-xs text-white truncate group-hover:text-pink-300 transition-colors">
                                   {note.recommendedWeek}: {note.title}
                                 </span>
-                                {note.id === 'not-11-12-hafta-kelime-islemci' && (
+                                {note.id === 'not-13-hafta-sunum-programlarina-giris' && (
                                   <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-pink-500/30 text-pink-300 shrink-0 animate-pulse">
                                     Yeni
                                   </span>
@@ -743,7 +743,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             {/* Ana Buton */}
             <div
               className={`w-full p-2.5 rounded-2xl font-bold transition flex items-center justify-between border shadow-2xs group cursor-pointer ${
-                activeTab === 'materyaller' || activeTab === 'testler'
+                activeTab === 'materyaller' || activeTab === 'testler' || activeTab === 'sunumlar' || activeTab === 'posterler'
                   ? 'bg-gradient-to-r from-indigo-600 via-purple-600 to-blue-600 text-white border-indigo-400 shadow-sm'
                   : 'bg-gradient-to-r from-indigo-500/90 via-purple-500/90 to-blue-600/90 text-white hover:opacity-95 border-indigo-300/40'
               }`}
@@ -837,6 +837,34 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     </span>
                   </div>
                   <ChevronRight className="w-3.5 h-3.5 text-teal-300 opacity-80 group-hover:opacity-100 group-hover:translate-x-0.5 transition shrink-0" />
+                </button>
+
+                {/* SUNUMLAR BÖLÜMÜ BAŞLIĞI */}
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleTabClick('sunumlar');
+                    onCloseMobile();
+                  }}
+                  className="w-full text-left p-2 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 border border-blue-400/30 transition-colors flex items-center gap-2.5 group cursor-pointer"
+                >
+                  <span className="w-7 h-7 rounded-lg bg-blue-400/30 text-blue-200 flex items-center justify-center text-sm shrink-0 group-hover:scale-110 transition-transform">
+                    📊
+                  </span>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-black text-xs text-blue-200 group-hover:text-white transition-colors">
+                        Sunumlar
+                      </span>
+                      <span className="text-[9px] font-black px-1.5 py-0.2 rounded-md bg-pink-500/30 text-pink-300 shrink-0 animate-pulse">
+                        13. Hafta
+                      </span>
+                    </div>
+                    <span className="block text-[10px] text-slate-300/90 truncate">
+                      Sunum Programlarına Giriş (HTML5)
+                    </span>
+                  </div>
+                  <ChevronRight className="w-3.5 h-3.5 text-blue-300 opacity-80 group-hover:opacity-100 group-hover:translate-x-0.5 transition shrink-0" />
                 </button>
 
                 {/* POSTERLER & AFİŞLER BÖLÜMÜ BAŞLIĞI */}

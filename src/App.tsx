@@ -162,12 +162,12 @@ export default function App() {
             />
           )}
 
-          {/* TAB 2: MATERYALLER KÜTÜPHANESİ */}
-          {/* TAB 2: MATERYALLER KÜTÜPHANESİ & POSTERLER ALT BÖLÜMÜ */}
-          {(activeTab === 'materyaller' || activeTab === 'posterler') && (
+          {/* TAB 2: MATERYALLER KÜTÜPHANESİ & POSTERLER & SUNUMLAR ALT BÖLÜMLERİ */}
+          {(activeTab === 'materyaller' || activeTab === 'posterler' || activeTab === 'sunumlar') && (
             <MaterialsLibrary
               materials={materials}
               initialSection={activeTab === 'posterler' ? 'posterler' : 'materyaller'}
+              initialSelectedType={activeTab === 'sunumlar' ? 'sunum' : 'all'}
               onOpenMaterial={mat => setSelectedMaterial(mat)}
               onOpenAddModal={() => {
                 setModalDefaultWeek(undefined);

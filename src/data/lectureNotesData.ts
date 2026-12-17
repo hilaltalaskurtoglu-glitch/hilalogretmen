@@ -457,5 +457,22 @@ export const LECTURE_NOTES: LectureNote[] = [
     pdfSrc: "./11_12_Hafta_Kelime_Islemci_Defter_Notu.pdf",
     downloadUrl: "./11_12_Hafta_Kelime_Islemci_Defter_Notu.pdf",
     downloadName: "11-12_HAFTA-BTY_5.2.4_Defter_Notu.pdf"
+  },
+  {
+    id: "not-13-hafta-sunum-programlarina-giris",
+    unit: "Dijital Ürün Tasarım ve Geliştirme",
+    title: "13. Hafta: Sunum Programlarına Giriş",
+    subtitle: "5. Sınıf Bilişim Teknolojileri ve Yazılım • BTY.5.2.6 Özet Ders Notu (PDF)",
+    summary: "13. Hafta Sunum Programlarına Giriş özet ders notu öğretmenimiz tarafından PDF belgesi olarak hazırlanmıştır. Sunum ve slayt kavramları, program türleri, PowerPoint arayüzü ve etik kuralları içerir; aşağıdaki butonlardan tam sayfa açabilir veya PDF olarak indirebilirsiniz.",
+    icon: "🎤",
+    term: "1. Dönem",
+    period: "2. Ara",
+    recommendedWeek: "13. Hafta",
+    previewPages: [
+      "./13_hafta_sunum_programlari_sayfa-1.jpg"
+    ],
+    pdfSrc: "./13_Hafta_Sunum_Programlarina_Giris_Ders_Notu.pdf",
+    downloadUrl: "./13_Hafta_Sunum_Programlarina_Giris_Ders_Notu.pdf",
+    downloadName: "13_Hafta_Sunum_Programlarina_Giris_Ders_Notu.pdf"
   }
 ];

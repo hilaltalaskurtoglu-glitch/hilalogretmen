@@ -5,6 +5,26 @@ import { Material } from '../types';
 // materyaller ilgili haftalara ve orta bölümdeki "Son Yüklenenler" alanına eklenecektir.
 export const INITIAL_MATERIALS: Material[] = [
   {
+    id: "mat-sunum-13-hafta-sunum-programlarina-giris",
+    title: "13. Hafta: Sunum Programlarına Giriş",
+    grade: "5. Sınıf",
+    unit: "Dijital Ürün Tasarım ve Geliştirme",
+    term: "1. Dönem",
+    period: "2. Ara",
+    week: 13,
+    type: "sunum",
+    fileFormat: "HTML5",
+    fileSize: "12 Slayt İnteraktif Sunum",
+    dateAdded: "2026-12-17",
+    description: "BTY.5.2.6 kazanımına uygun olarak hazırlanan; sunum ve slayt kavramları, masaüstü / çevrim içi / yapay zekâ destekli sunum programları, doğru programı seçme ölçütleri, PowerPoint arayüzü ve etkileşimli örnek senaryolar içeren 12 slaytlık akıllı tahta uyumlu HTML5 ders sunumu.",
+    author: "Hilal KURTOĞLU",
+    tags: ["Sunum", "13. Hafta", "Sunum Programları", "PowerPoint", "BTY.5.2.6", "1. Dönem 2. Ara"],
+    downloadUrl: "./sunum-13-hafta-sunum-programlarina-giris.html",
+    previewUrl: "./sunum-13-hafta-sunum-programlarina-giris.html",
+    fileName: "13_Hafta_Sunum_Programlarina_Giris_Sunum.html",
+    isFeatured: true
+  },
+  {
     id: "mat-poster-secil-gokce-giris-cikis",
     title: "Bilgisayar İçin Giriş-Çıkış Birimleri (Seçil GÖKÇE)",
     grade: "5. Sınıf",
